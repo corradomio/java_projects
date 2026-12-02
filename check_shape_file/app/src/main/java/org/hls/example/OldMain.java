@@ -1,6 +1,6 @@
 package org.hls.example;
 
-import jext.geotools.MultiLineStringMerger;
+import org.ebtic.geotools.corridors.impl.MultiLineStringMerger;
 import org.geotools.api.data.FileDataStore;
 import org.geotools.api.data.FileDataStoreFinder;
 import org.geotools.api.data.SimpleFeatureSource;

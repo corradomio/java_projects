@@ -1,15 +1,15 @@
 package org.hls.example;
 
-import jext.geotools.BoundaryExpander;
-import jext.geotools.BoundaryIntersections;
-import jext.geotools.BoundaryOffsets;
-import jext.geotools.ClusterBoundaryGenerator;
-import jext.geotools.ExpanderOffsets;
-import jext.geotools.GeometrySelector;
-import jext.geotools.GeometryType;
-import jext.geotools.OutwardDirections;
-import jext.geotools.PolygonClusterer;
-import jext.geotools.PolygonSelector;
+import org.ebtic.geotools.corridors.impl.BoundaryExpander;
+import org.ebtic.geotools.corridors.impl.BoundaryIntersections;
+import org.ebtic.geotools.corridors.impl.BoundaryOffsets;
+import org.ebtic.geotools.corridors.impl.ClusterBoundaryGenerator;
+import org.ebtic.geotools.corridors.ExpanderOffsets;
+import org.ebtic.geotools.corridors.impl.GeometrySelector;
+import org.ebtic.geotools.corridors.impl.GeometryType;
+import org.ebtic.geotools.corridors.impl.OutwardDirections;
+import org.ebtic.geotools.corridors.impl.PolygonClusterer;
+import org.ebtic.geotools.corridors.impl.PolygonSelector;
 import jext.jplotter.canvas.JPlotterFrame;
 import jext.jplotter.renderables.Lines;
 import jext.jplotter.renderers.CompleteRenderer;
@@ -27,7 +27,7 @@ import java.util.List;
 
 public class ShapePlotv2 {
 
-    private static final File EBTIC_ROOT = new File("D:\\Projects.ebtic\\project.ftth");
+    private static final File EBTIC_ROOT = new File("D:\\Projects.ebtic\\project.ftth.data");
 
     public static void main(String[] args) throws Exception {
         // System.setProperty("org.lwjgl.librarypath", "D:\\Projects.github\\java_projects\\lwjgl\\bin-3.3.6");
@@ -51,7 +51,7 @@ public class ShapePlotv2 {
         List<Polygon> polygons = PolygonSelector.selectPolygons(allPolygons, 0);
         System.out.printf("Selected polygons: %d\n", polygons.size());
 
-        List<List<Polygon>> clusters = PolygonClusterer.clusterPolygons(polygons, 4.);
+        List<List<Polygon>> clusters = PolygonClusterer.clusterPolygons(polygons, 4., 0);
         System.out.printf("Polygon clusters: %d\n", clusters.size());
 
         List<LineString> boundaries = ClusterBoundaryGenerator.createBoundaries(clusters, 20.0);

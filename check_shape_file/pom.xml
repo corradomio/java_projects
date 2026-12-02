@@ -18,6 +18,7 @@
         <module>../jext.colors</module>
         <module>../jext.concurrent</module>
         <module>../jext.configuration</module>
+        <module>ebtic-geotools</module>
     </modules>
 
     <properties>

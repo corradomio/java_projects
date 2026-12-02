@@ -1,7 +1,6 @@
 package org.hls.example;
 
-import jext.geotools.ShapeUtils;
-import jext.util.StringUtils;
+import org.ebtic.geotools.corridors.impl.ShapeUtils;
 import org.locationtech.jts.geom.Coordinate;
 
 public class CheckAngle {

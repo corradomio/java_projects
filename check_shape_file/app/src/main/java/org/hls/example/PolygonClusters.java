@@ -1,10 +1,10 @@
 package org.hls.example;
 
-import jext.geotools.BoundarySaver;
-import jext.geotools.ClusterBoundaryGenerator;
-import jext.geotools.GeometrySelector;
-import jext.geotools.GeometryType;
-import jext.geotools.PolygonClusterer;
+import org.ebtic.geotools.corridors.impl.BoundarySaver;
+import org.ebtic.geotools.corridors.impl.ClusterBoundaryGenerator;
+import org.ebtic.geotools.corridors.impl.GeometrySelector;
+import org.ebtic.geotools.corridors.impl.GeometryType;
+import org.ebtic.geotools.corridors.impl.PolygonClusterer;
 import org.geotools.api.data.FileDataStore;
 import org.geotools.api.data.FileDataStoreFinder;
 import org.geotools.feature.SchemaException;
@@ -51,7 +51,7 @@ public class PolygonClusters {
         List<Polygon> polygons = (List<Polygon>) GeometrySelector.selectGeometries(store, GeometryType.POLYGON, true);
         System.out.printf("Polygon count: %d\n", polygons.size());
 
-        List<List<Polygon>> clusters = PolygonClusterer.clusterPolygons(polygons, 4.);
+        List<List<Polygon>> clusters = PolygonClusterer.clusterPolygons(polygons, 4., 0);
         System.out.printf("Polygon clusters: %d\n", clusters.size());
 
         List<LineString> boundaries = ClusterBoundaryGenerator.createBoundaries(clusters, 4.0);

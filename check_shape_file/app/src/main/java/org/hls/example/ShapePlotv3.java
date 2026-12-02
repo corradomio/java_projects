@@ -2,19 +2,20 @@ package org.hls.example;
 
 import hageldave.jplotter.renderables.Text;
 import jext.apache.logging.log4j.Logger;
-import jext.awt.color.NamedColors;
-import jext.geotools.BoundaryAngle;
-import jext.geotools.CorridorsGenerator;
-import jext.geotools.ShapeUtils;
-import jext.geotools.junction.BoundaryChamfers;
-import jext.geotools.junction.BoundaryJunctions;
-import jext.geotools.junction.JunctionBridge;
+import org.ebtic.geotools.corridors.CorridorsGenerator;
+import org.ebtic.geotools.corridors.impl.BoundaryAngle;
+import org.ebtic.geotools.corridors.impl.ShapeUtils;
+import org.ebtic.geotools.corridors.impl.junction.BoundaryChamfers;
+import org.ebtic.geotools.corridors.impl.junction.BoundaryJunctions;
+import org.ebtic.geotools.corridors.impl.junction.JunctionsCrossing;
 import jext.jplotter.canvas.JPlotterFrame;
 import jext.jplotter.renderables.Lines;
 import jext.jplotter.renderables.Points;
 import jext.jplotter.renderables.Texts;
 import jext.jplotter.renderers.CompleteRenderer;
 import jext.util.concurrent.Flatten;
+import org.geotools.api.data.FileDataStore;
+import jext.geotools.api.data.FileDataStoreFinder;
 import org.locationtech.jts.geom.Coordinate;
 import org.locationtech.jts.geom.LineString;
 import org.locationtech.jts.geom.Point;
@@ -33,7 +34,7 @@ public class ShapePlotv3 {
     public static void main(String[] args) throws Exception {
         // System.setProperty("org.lwjgl.librarypath", "D:\\Projects.github\\java_projects\\lwjgl\\bin-3.3.6");
 
-        Logger.configure("log4j2.xml");
+        Logger.configure("log4j2.properties");
         Logger log = Logger.getLogger();
         log.info("Logging system configured");
 
@@ -49,9 +50,16 @@ public class ShapePlotv3 {
             // new File(EBTIC_ROOT, "EbticDATA\\MasterPlan\\Latest\\RAK-ORM\\RAK-ORM\\parcel.shp")
             // new File(EBTIC_ROOT, "EbticDATA\\MasterPlan\\Latest\\EC-ODD\\EC-ODD\\parcel.shp")
             // new File(EBTIC_ROOT, "EbticDATA\\MasterPlan\\Latest\\WC-OAM\\WC-OAM\\parcel.shp")
+
+            // ONLY lines
             // new File(EBTIC_ROOT, "EbticDATA\\MasterPlan\\Latest\\AUH-OHY\\base_line.shp");
-            new File(EBTIC_ROOT, "EbticDATA\\MasterPlan\\Latest\\WC-OMN\\WC-OMN1\\base_line.shp");
+            // new File(EBTIC_ROOT, "EbticDATA\\MasterPlan\\Latest\\WC-OMN\\WC-OMN1\\base_line.shp");
+
+            // XMLNetwork
+            new File(EBTIC_ROOT, "EbticDATA\\Collaboration\\sectorComb2.xml")
         ;
+
+        FileDataStore store = FileDataStoreFinder.getDataStore(polygonsFile, "NetworkLink");
 
         CorridorsGenerator cg = new  CorridorsGenerator();
 
@@ -60,7 +68,8 @@ public class ShapePlotv3 {
         // cg.setMaxCollinearAngleDegree(1);
         // cg.setMaxCollinearOffsetAngleDegree(1);
 
-        cg.setMinPolygonArea(2500);
+        // cg.setMinPolygonArea(2500);
+        // cg.setMinClusterArea(100);
 
         cg.setMaxIntersectionDistance(80);
         cg.setMaxOffsetCollinearAngleDegree(10);
@@ -70,29 +79,41 @@ public class ShapePlotv3 {
         cg.setJunctionDistance(100);
 
         log.info("CorridorsGenerator");
-        CorridorsGenerator.Result r = cg.generate(polygonsFile);
+        CorridorsGenerator.Result r = cg.generate(store);
+
+
+        log.infof("... polygons: %d", r.polygons.size());
+        log.infof("... boundaries: %d", r.boundaries.size());
+        log.infof("... expanded: %d", r.expanded.size());
+        log.infof("... expandedWithJunctions: %d", r.expandedWithJunctions.size());
+        log.infof("... junctions: %d", r.junctionsLocations.size());
+        log.infof("... crossings: %d", r.junctionsCrossings.size());
+
 
         log.info("Collect data for visualization");
         List<LineString> outwardsDirs = Flatten.flatten(r.outwards.stream().map(od -> od.directions).toList());
         List<LineString> intersectionDirs = Flatten.flatten(r.intersections.stream().map(od -> od.intersections).toList());
         List<Point> chamferPoints = Flatten.flatten(r.chamferLocations.stream().map(BoundaryChamfers::points).toList());
         List<Point> chamferExpandedPoints = Flatten.flatten(r.chamferLocations.stream().map(BoundaryChamfers::expandedPoint) .toList());
-        List<Point> junctionPoints = Flatten.flatten(r.junctionLocations.stream().map(BoundaryJunctions::points).toList());
-        List<Point> junctionNearPoints = Flatten.flatten(r.junctionLocations.stream().map(BoundaryJunctions::nearPoints).toList());
-        List<Point> junctionFarPoints = Flatten.flatten(r.junctionLocations.stream().map(BoundaryJunctions::farPoints).toList());
-        List<LineString> junctionOutwards = Flatten.flatten(r.junctionLocations.stream().map(BoundaryJunctions::outwards).toList());
+        List<Point> junctionPoints = Flatten.flatten(r.junctionsLocations.stream().map(BoundaryJunctions::points).toList());
+        List<Point> junctionNearPoints = Flatten.flatten(r.junctionsLocations.stream().map(BoundaryJunctions::nearPoints).toList());
+        List<Point> junctionFarPoints = Flatten.flatten(r.junctionsLocations.stream().map(BoundaryJunctions::farPoints).toList());
+        List<LineString> junctionOutwards = Flatten.flatten(r.junctionsLocations.stream().map(BoundaryJunctions::outwards).toList());
+        List<LineString> junctionsSegments = Flatten.flatten(r.junctionsLocations.stream().map(BoundaryJunctions::segments).toList());
 
         log.info("Collect bridgeOutwards");
-        List<LineString> bridgeOutwards = r.junctionBridges.stream().map(JunctionBridge::outward).toList();
-        List<LineString> bridgeDirections = r.junctionBridges.stream().map(JunctionBridge::direction).toList();
+        List<LineString> bridgeOutwards = r.junctionsCrossings.stream().map(JunctionsCrossing::outward).toList();
+        List<LineString> bridgeDirections = r.junctionsCrossings.stream().map(JunctionsCrossing::direction).toList();
 
         log.info("Populate JPlotter");
-        addPolygons(r.allPolygons, content, Color.GRAY, 1);
+        addPolygons(r.polygons, content, Color.GRAY, 1);
         addLines(r.boundaries, content, Color.BLUE, 1);
+
         // addLines(outwardsDirs, content, Color.RED, 3);
         // addLines(intersectionDirs, content, Color.GREEN, 1);
-        addLines(r.expanded, content, Color.RED, 1);
-        // addLines(r.junctioned, content, Color.RED, 1);
+
+        // addLines(r.expanded, content, Color.RED, 1);
+        // addLines(r.expandedWithJunctions, content, Color.RED, 1);
         // addLines(r.ticks, content, Color.MAGENTA, 1);
 
         // addPoints(chamferPoints, content, Color.BLUE, 1);
@@ -100,16 +121,26 @@ public class ShapePlotv3 {
         // addPoints(junctionPoints, content, Color.GRAY, .75);
         addPoints(junctionNearPoints, content, Color.BLUE, 0.75);
         addPoints(junctionFarPoints, content, Color.GREEN, 0.75);
+        addLines(junctionsSegments, content, Color.RED, Color.GREEN, 1);
+
+        // for (List<LineString> segments : r.junctionLocations.stream().map(BoundaryJunctions::segments).toList()) {
+        //     int n = segments.size();
+        //     System.out.println(n);
+        //     List<LineString> selected = segments.subList(0, 4);
+        //     addLines(selected, content, Color.RED, 1);
+        //     break;
+        // }
 
         // addLines(junctionOutwards, content, Color.PINK, 1);
 
-        addLines(bridgeOutwards, content, NamedColors.get("brown"), 3);
-        addLines(bridgeDirections, content, NamedColors.get("aquamarine"), 3);
+        // addLines(bridgeOutwards, content, NamedColors.get("brown"), 3);
+        // addLines(bridgeDirections, content, NamedColors.get("aquamarine"), 3);
 
         // addIndices(r.boundaries, content, Color.BLUE, 10);
         // addIndices(r.expanded, content, Color.RED, 10);
-        // addIndices(r.junctioned, content, Color.MAGENTA, 12);
-        addLines(r.bridges, content, Color.PINK, 1);
+        // addIndices(r.expandedWithJunctions, content, Color.MAGENTA, 12);
+
+        addLines(r.crossings, content, Color.PINK, 1);
 
         // addLines(bridgeDirections, content, Color.MAGENTA, 1);
         // addLines(junctionDirections, content, NamedColors.get("brown"), 1);
@@ -174,6 +205,26 @@ public class ShapePlotv3 {
             }
 
             content.add(lines);
+        }
+    }
+    private static void addLines(List<LineString> lss, CompleteRenderer content, Color color, Color color2, int thickness) {
+
+        boolean flip = false;
+        for (LineString ls : lss) {
+            // addLine(ls, content, color);
+            Coordinate[] coords = ls.getCoordinates();
+
+            Lines lines = new  Lines(flip ? color : color2, thickness);
+
+            for(int i=1, j=0; i<coords.length; i++){
+                Coordinate a = coords[j];
+                Coordinate b = coords[i];
+                lines.addSegment(a.x, a.y, b.x, b.y);
+                j = i;
+            }
+
+            content.add(lines);
+            flip = !flip;
         }
     }
 

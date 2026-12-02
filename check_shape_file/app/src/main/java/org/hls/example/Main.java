@@ -1,6 +1,6 @@
 package org.hls.example;
 
-import jext.geotools.CorridorsGenerator;
+import org.ebtic.geotools.corridors.CorridorsGenerator;
 import jext.jplotter.canvas.JPlotterFrame;
 import jext.jplotter.renderables.Lines;
 import jext.jplotter.renderers.CompleteRenderer;

@@ -114,6 +114,13 @@ public class Lines extends hageldave.jplotter.renderables.Lines implements Rende
         return sd;
     }
 
+    public SegmentDetails addSegment(double x1, double y1, double x2, double y2, Color color) {
+        SegmentDetails sd = super.addSegment(x1, y1, x2, y2);
+        sd.setColor(color);
+        sd.setThickness(thickness);
+        return sd;
+    }
+
     public ArrayList<SegmentDetails> addLineStrip(double[] xCoords, double[] yCoords) {
         ArrayList<SegmentDetails> sdlist = super.addLineStrip(xCoords, yCoords);
         sdlist.forEach(sd -> {

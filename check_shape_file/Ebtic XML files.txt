@@ -1,6 +1,24 @@
 
+-----------------------------------------------------------------------------
+
+XMLnetwork
+XMLnetwork/Network
+XMLnetwork/Network/Boundaries
+XMLnetwork/Network/Link
+XMLnetwork/Network/Node
+XMLnetwork/Network/Plot
+
+-----------------------------------------------------------------------------
 CableLayer
+    CableLayer*
+    RingCableLayer*
+
+
+CableLayer
+
 CableLayer/Boundary
+CableLayer/DiagramParameters
+
 CableLayer/CableLayer
 CableLayer/CableLayer/Boundary
 CableLayer/CableLayer/Node
@@ -11,13 +29,6 @@ CableLayer/CableLayer/Node/ExtraAttributes/Attribute
 CableLayer/CableLayer/Node/ParentNode
 CableLayer/CableLayer/Node/pathToParent
 CableLayer/CableLayer/Node/pathToParent/Link
-
-CableLayer/DiagramParameters
-
-CableLayer/Node
-CableLayer/Node/ParentNode
-CableLayer/Node/pathToParent
-CableLayer/Node/pathToParent/Link
 
 CableLayer/RingCableLayer
 CableLayer/RingCableLayer/Boundary
@@ -52,6 +63,8 @@ CableLayer/ribbonParameters
 CableLayer/ribbonParameters/entry
 CableLayer/ribbonParameters/entry/key
 CableLayer/ribbonParameters/entry/value
+
+-----------------------------------------------------------------------------
 
 INVENTORY
 INVENTORY/EQUIPMENT
@@ -235,19 +248,8 @@ INVENTORY/spdoinfo/ptvctinf/esriterm/esritopo
 INVENTORY/spdoinfo/ptvctinf/esriterm/linrefer
 INVENTORY/spdoinfo/ptvctinf/esriterm/spindex
 
-PlanningResultsTaawunStar
-PlanningResultsTaawunStar/FDH
-PlanningResultsTaawunStar/FDH/Joint
-PlanningResultsTaawunStar/FDH/Joint/DC
-PlanningResultsTaawunStar/FDH/Joint/DC/PathToJoint
-PlanningResultsTaawunStar/FDH/Joint/DC/PathToJoint/Link
-PlanningResultsTaawunStar/FDH/Joint/DC/Plot
-PlanningResultsTaawunStar/FDH/Joint/DC/Plot/PathToDC
-PlanningResultsTaawunStar/FDH/Joint/DC/Plot/PathToDC/Link
-PlanningResultsTaawunStar/FDH/Joint/PathToFDH
-PlanningResultsTaawunStar/FDH/Joint/PathToFDH/Link
-PlanningResultsTaawunStar/FDH/PathToExchange
-PlanningResultsTaawunStar/FDH/PathToExchange/Link
+-----------------------------------------------------------------------------
+NOn contiene info geografiche
 
 SPLICES
 SPLICES/DC
@@ -298,38 +300,32 @@ SPLICES/Splice_ID/Outgoing/From_Start
 SPLICES/Splice_ID/Outgoing/NUMBER_OF_CONNECTIONS
 SPLICES/Splice_ID/Outgoing/To_Start
 
+-----------------------------------------------------------------------------
+
 Saves
 Saves/Save
+
+-----------------------------------------------------------------------------
 
 SpanLinks
 SpanLinks/SpanLink
 
+-----------------------------------------------------------------------------
+
 SpliceNodes
 SpliceNodes/Splice
+
+-----------------------------------------------------------------------------
 
 StructureNodes
 StructureNodes/Node
 
+-----------------------------------------------------------------------------
+
 TransmediaLinks
 TransmediaLinks/TransmediaLink
 
-XMLnetwork
-XMLnetwork/Network
-XMLnetwork/Network/Boundaries
-XMLnetwork/Network/Link
-XMLnetwork/Network/Node
-XMLnetwork/Network/Plot
-
-XMLnetwork/PlanningResults
-XMLnetwork/PlanningResults/FDH
-XMLnetwork/PlanningResults/FDH/DC
-XMLnetwork/PlanningResults/FDH/DC/PathToFDH
-XMLnetwork/PlanningResults/FDH/DC/PathToFDH/Link
-XMLnetwork/PlanningResults/FDH/DC/Plot
-XMLnetwork/PlanningResults/FDH/DC/Plot/PathToDC
-XMLnetwork/PlanningResults/FDH/DC/Plot/PathToDC/Link
-XMLnetwork/PlanningResults/FDH/PathToExchange
-XMLnetwork/PlanningResults/FDH/PathToExchange/Link
+-----------------------------------------------------------------------------
 
 clusters
 clusters/networkinfo
@@ -338,6 +334,8 @@ clusters/networkinfo/cluster/node
 
 clusters/parameters
 clusters/parameters/item
+
+-----------------------------------------------------------------------------
 
 metadata
 metadata/Esri
@@ -554,3 +552,36 @@ metadata/spref/vertdef
 metadata/spref/vertdef/altsys
 metadata/spref/vertdef/altsys/altenc
 metadata/spref/vertdef/altsys/altres
+
+-----------------------------------------------------------------------------
+-
+-----------------------------------------------------------------------------
+
+XMLnetwork/PlanningResults
+XMLnetwork/PlanningResults/FDH
+XMLnetwork/PlanningResults/FDH/DC
+XMLnetwork/PlanningResults/FDH/DC/PathToFDH
+XMLnetwork/PlanningResults/FDH/DC/PathToFDH/Link
+XMLnetwork/PlanningResults/FDH/DC/Plot
+XMLnetwork/PlanningResults/FDH/DC/Plot/PathToDC
+XMLnetwork/PlanningResults/FDH/DC/Plot/PathToDC/Link
+XMLnetwork/PlanningResults/FDH/PathToExchange
+XMLnetwork/PlanningResults/FDH/PathToExchange/Link
+
+-----------------------------------------------------------------------------
+
+PlanningResultsTaawunStar
+PlanningResultsTaawunStar/FDH
+PlanningResultsTaawunStar/FDH/Joint
+PlanningResultsTaawunStar/FDH/Joint/DC
+PlanningResultsTaawunStar/FDH/Joint/DC/PathToJoint
+PlanningResultsTaawunStar/FDH/Joint/DC/PathToJoint/Link
+PlanningResultsTaawunStar/FDH/Joint/DC/Plot
+PlanningResultsTaawunStar/FDH/Joint/DC/Plot/PathToDC
+PlanningResultsTaawunStar/FDH/Joint/DC/Plot/PathToDC/Link
+PlanningResultsTaawunStar/FDH/Joint/PathToFDH
+PlanningResultsTaawunStar/FDH/Joint/PathToFDH/Link
+PlanningResultsTaawunStar/FDH/PathToExchange
+PlanningResultsTaawunStar/FDH/PathToExchange/Link
+
+-----------------------------------------------------------------------------

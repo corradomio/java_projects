@@ -20,6 +20,12 @@ public class Points extends hageldave.jplotter.renderables.Points implements Ren
         super();
     }
 
+    public Points(Color color, double scaling) {
+        super();
+        this.color = color;
+        this.scaling = scaling;
+    }
+
     // ----------------------------------------------------------------------
 
     public Points setName(String name) {

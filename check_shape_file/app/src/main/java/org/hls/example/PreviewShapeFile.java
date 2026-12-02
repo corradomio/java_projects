@@ -1,6 +1,6 @@
 package org.hls.example;
 
-import jext.geotools.ShapeFileToImage;
+import org.ebtic.geotools.corridors.impl.ShapeFileToImage;
 
 import java.nio.file.Files;
 import java.nio.file.Path;
